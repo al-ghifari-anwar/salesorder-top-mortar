@@ -207,9 +207,10 @@ class Payment extends CI_Controller
                     if (!$date || $date->format('d/m/Y') !== $tanggal) {
                         continue;
                     }
+
+                    $tanggal = $date->format('Y-m-d');
                 }
 
-                $tanggal = $date->format('Y-m-d');
 
                 // Hanya transaksi uang masuk (CR)
                 if ($status !== 'CR') {
