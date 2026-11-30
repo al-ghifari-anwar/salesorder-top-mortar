@@ -195,6 +195,21 @@ class Payment extends CI_Controller
                 $remark = trim($row[1]);
                 $amount = (float) str_replace(',', '', trim($row[3]));
                 $status = strtoupper(trim($row[4]));
+                $tanggal = trim($row[0]);
+                $tanggal = ltrim($tanggal, "'");
+
+                // Konversi tanggal dari d/m/Y ke Y-m-d
+                if (strtoupper($tanggal) == 'PEND') {
+                    $tanggal = date('Y-m-d');
+                } else {
+                    $date = DateTime::createFromFormat('!d/m/Y', $tanggal);
+
+                    if (!$date || $date->format('d/m/Y') !== $tanggal) {
+                        continue;
+                    }
+                }
+
+                $tanggal = $date->format('Y-m-d');
 
                 // Hanya transaksi uang masuk (CR)
                 if ($status !== 'CR') {
@@ -227,7 +242,7 @@ class Payment extends CI_Controller
                         if ($updateStatusInv) {
                             $paymentData = [
                                 'amount_payment' => $amount,
-                                'date_payment' => date("Y-m-d H:i:s"),
+                                'date_payment' => $tanggal,
                                 'remark_payment' => $remark,
                                 'id_invoice' => $id_invoice,
                                 'source' => $distributor['source_account'],
@@ -248,7 +263,7 @@ class Payment extends CI_Controller
                     if (!$checkPayment) {
                         $paymentData = [
                             'amount_payment' => $amount,
-                            'date_payment' => date("Y-m-d H:i:s"),
+                            'date_payment' => $tanggal,
                             'remark_payment' => $remark,
                             'id_invoice' => $id_invoice,
                             'source' => $distributor['source_account'],
