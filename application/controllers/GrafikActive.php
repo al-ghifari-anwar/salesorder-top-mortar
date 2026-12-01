@@ -68,7 +68,7 @@ class GrafikActive extends CI_Controller
 
         $data['title'] = 'Grafik Toko Aktif';
         $data['menuGroup'] = 'GrafikActive';
-        $data['menu'] = 'GrafikActiveDist';
+        $data['menu'] = 'GrafikActiveDist' . $id_distributor;
 
         $data['citys'] = $this->db->get_where('tb_city', ['group_city' => $id_distributor])->result_array();
         $data['id_city'] = $id_city;

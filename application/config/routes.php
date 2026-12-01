@@ -491,3 +491,4 @@ $route['add-advancedvisit/create'] = 'AddAdvancedVisit/create';
 $route['add-advancedvisit/delete/(:num)'] = 'AddAdvancedVisit/delete/$1';
 // Grafik Active
 $route['grafikactive'] = 'GrafikActive/index';
+$route['grafikactive/(:num)'] = 'GrafikActive/dist/$1';

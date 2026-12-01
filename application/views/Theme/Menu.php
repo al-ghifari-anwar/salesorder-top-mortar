@@ -156,19 +156,19 @@
                                             </li>
                                             <?php if ($this->session->userdata('group_distributor') == 1): ?>
                                                 <li class="nav-item">
-                                                    <a href="<?= base_url('grafikactive/7') ?>" class="nav-link <?= $menu == 'GrafikActive' ? 'active' : '' ?>">
+                                                    <a href="<?= base_url('grafikactive/7') ?>" class="nav-link <?= $menu == 'GrafikActiveDist7' ? 'active' : '' ?>">
                                                         <i class="fas fa-chart-line nav-icon"></i>
                                                         <p>Grafik Aktif Sda3</p>
                                                     </a>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <a href="<?= base_url('grafikactive/10') ?>" class="nav-link <?= $menu == 'GrafikActive' ? 'active' : '' ?>">
+                                                    <a href="<?= base_url('grafikactive/10') ?>" class="nav-link <?= $menu == 'GrafikActiveDist10' ? 'active' : '' ?>">
                                                         <i class="fas fa-chart-line nav-icon"></i>
                                                         <p>Grafik Aktif Malang Project</p>
                                                     </a>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <a href="<?= base_url('grafikactive/9') ?>" class="nav-link <?= $menu == 'GrafikActive' ? 'active' : '' ?>">
+                                                    <a href="<?= base_url('grafikactive/9') ?>" class="nav-link <?= $menu == 'GrafikActiveDist9' ? 'active' : '' ?>">
                                                         <i class="fas fa-chart-line nav-icon"></i>
                                                         <p>Grafik Aktif Mojokerto</p>
                                                     </a>
