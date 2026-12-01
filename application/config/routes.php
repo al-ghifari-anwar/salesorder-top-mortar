@@ -429,6 +429,7 @@ $route['add-jadwalvisit/delete/(:num)'] = 'AddJadwalVisit/delete/$1';
 // Webhook Halo AI
 $route['webhook/haloai/save'] = 'Webhookhaloai/save';
 $route['webhook/haloai/bantuan'] = 'Webhookhaloai/bantuan';
+$route['webhook/haloai/bantuandiss'] = 'Webhookhaloai/bantuanDiss';
 $route['webhook/haloai/sjgagal'] = 'Webhookhaloai/sjgagal';
 $route['webhook/haloai/sjsukses'] = 'Webhookhaloai/sjsukses';
 $route['webhook/haloai/project'] = 'Webhookhaloai/customerProject';
