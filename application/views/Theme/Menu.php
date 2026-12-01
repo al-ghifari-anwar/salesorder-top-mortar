@@ -151,7 +151,7 @@
                                             <li class="nav-item">
                                                 <a href="<?= base_url('grafikactive') ?>" class="nav-link <?= $menu == 'GrafikActive' ? 'active' : '' ?>">
                                                     <i class="fas fa-chart-line nav-icon"></i>
-                                                    <p>Grafik Aktif</p>
+                                                    <p>Grafik Aktif Top</p>
                                                 </a>
                                             </li>
                                             <?php if ($this->session->userdata('group_distributor') == 1): ?>
