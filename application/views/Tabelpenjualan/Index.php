@@ -138,6 +138,7 @@
                                                                                 <h5><?= $sj['no_surat_jalan'] ?></h5>
                                                                                 <p><?= $sj['nama'] ?></p>
                                                                                 <p><?= date('d F Y', strtotime($sj['dalivery_date'])) ?></p>
+                                                                                <p>Total Qty: <?= $itemSJ['qty_produk'] ?></p>
                                                                             </div>
                                                                             <a href="<?= base_url('surat-jalan/') . $sj['id_surat_jalan'] ?>" class="small-box-footer" target="_blank">Buka SJ <i class="fas fa-arrow-circle-right"></i></a>
                                                                         </div>
