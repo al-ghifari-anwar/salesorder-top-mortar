@@ -167,10 +167,7 @@
                     <div class="form-group">
                         <label for="">Sumber Rekening</label>
                         <select name="source" id="" class="form-select select2bs4">
-                            <option value="8880762231">8880762231 - Top 1</option>
-                            <option value="8880964519">8880964519 - Top 2</option>
-                            <option value="8881051362">8881051362 - Top 3</option>
-                            <option value="mojokerto"> - Top Mojokerto</option>
+                            <option value="<?= $distributor['source_account'] ?>"><?= $distributor['nama_rekening'] ?></option>
                         </select>
                     </div>
                     <button class="btn btn-primary float-right">Simpan</button>

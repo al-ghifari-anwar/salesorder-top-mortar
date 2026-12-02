@@ -50,6 +50,7 @@ class Payment extends CI_Controller
         $data['menu'] = 'Transit';
         $data['payment'] = $this->MPayment->getUnmatch();
         $data['invoice'] = $this->MInvoice->getUnpaid();
+        $data['distributor'] = $distributor;
         $this->load->view('Theme/Header', $data);
         $this->load->view('Theme/Menu');
         $this->load->view('Payment/Unmatch');
