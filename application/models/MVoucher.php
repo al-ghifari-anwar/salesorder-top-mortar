@@ -71,9 +71,9 @@ class MVoucher extends CI_Model
     {
         // $this->db->join('tb_contact', 'tb_contact.id_contact = tb_voucher.id_contact');
         $this->db->where('DATE(tb_voucher.date_voucher) <=', date('Y-m-d'));
-        $this->db->where('tb_voucher.exp_date >=', date('Y-m-d'));
+        $this->db->where('DATE(tb_voucher.exp_date) >=', date('Y-m-d'));
         $this->db->order_by('tb_voucher.date_voucher', 'DESC');
-        $query = $this->db->get_where('tb_voucher', ['tb_voucher.id_contact' => $id_contact, 'is_used' => 0, 'DATE(exp_date) >=' => date('Y-m-d')])->result_array();
+        $query = $this->db->get_where('tb_voucher', ['tb_voucher.id_contact' => $id_contact, 'is_used' => 0])->result_array();
 
         return $query;
     }
@@ -82,7 +82,7 @@ class MVoucher extends CI_Model
     {
         // $this->db->join('tb_contact', 'tb_contact.id_contact = tb_voucher.id_contact');
         $this->db->where('DATE(tb_voucher.date_voucher) <=', date('Y-m-d'));
-        $this->db->where('tb_voucher.exp_date >=', date('Y-m-d'));
+        // $this->db->where('tb_voucher.exp_date >=', date('Y-m-d'));
         $this->db->order_by('tb_voucher.date_voucher', 'ASC');
         $query = $this->db->get_where('tb_voucher', ['tb_voucher.id_contact' => $id_contact, 'is_used' => 0, 'DATE(exp_date) >=' => date('Y-m-d')], $limit)->result_array();
 
