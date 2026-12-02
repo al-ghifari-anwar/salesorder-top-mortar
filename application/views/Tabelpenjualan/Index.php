@@ -104,6 +104,8 @@
                                         <?php if ($item['harga_produk'] > 1000): ?>
                                             <?php
                                             $prosentaseRp = ($item['qty_produk'] * $item['harga_produk']) / $totalPrice * 100;
+
+                                            $itemSjs = $this->MDetailSuratJalan->getSoldItemsSjByDate($ct, $dateFrom, $dateTo, $item['id_produk']);
                                             ?>
                                             <tr>
                                                 <td><?= $no++; ?></td>
@@ -114,6 +116,33 @@
                                                     <a href="#" class="btn btn-info" data-toggle="modal" data-target="#detail-modal<?= $item['id_produk'] ?>"><i class="fas fa-eye"></i></a>
                                                 </td>
                                             </tr>
+                                            <!-- Detail Modal -->
+                                            <div class="modal fade" id="detail-modal<?= $item['id_produk'] ?>">
+                                                <div class="modal-dialog modal-xl">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title">Detail Penjualan Item <?= $item['nama_produk'] ?></h4>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div class="row">
+                                                                <?php foreach ($itemSjs as $itemSj): ?>
+                                                                    <?php
+                                                                    $sj = $this->MSuratJalan->getById($itemSj['id_surat_jalan']);
+                                                                    ?>
+                                                                    <div class="col-3">
+                                                                        <h5><?= $sj['no_surat_jalan'] ?></h5>
+                                                                        <p><?= $sj['nama'] ?></p>
+                                                                        <p><?= date('d F Y', strtotime($sj['dalivery_date'])) ?></p>
+                                                                    </div>
+                                                                <?php endforeach; ?>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         <?php endif; ?>
                                     <?php endforeach; ?>
                                 </tbody>
