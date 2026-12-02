@@ -42,7 +42,7 @@ class Tabelpenjualan extends CI_Controller
 
         $data['ct'] = $id_city;
         $data['items'] = $this->MDetailSuratJalan->getSoldItemsByDate($id_city, $dateFrom, $dateTo);
-        $data['items_total'] = $this->MDetailSuratJalan->getSoldItemsByDateGlobalForTotal($id_city, $dateFrom, $dateTo);
+        $data['itemTotals'] = $this->MDetailSuratJalan->getSoldItemsByDateGlobalForTotal($id_city, $dateFrom, $dateTo);
         $data['dateFrom'] = $dateFrom;
         $data['dateTo'] = $dateTo;
 

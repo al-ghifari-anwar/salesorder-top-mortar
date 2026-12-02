@@ -76,6 +76,11 @@
                         foreach ($items as $item) {
                             $totalPrice += $item['harga_produk'] * $item['qty_produk'];
                         }
+
+                        $totalQty = "";
+                        foreach ($itemTotals as $itemTotal) {
+                            $totalQty .= $itemTotal['qty_produk'] . " " . $itemTotal['satuan_produk'];
+                        }
                         ?>
                         <div class="card-body">
                             <table id="table" class="table table-bordered table-striped">
@@ -104,6 +109,13 @@
                                         <?php endif; ?>
                                     <?php endforeach; ?>
                                 </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Total</th>
+                                        <th><?= $totalQty ?></th>
+                                        <th>100%</th>
+                                    </tr>
+                                </tfoot>
                             </table>
                         </div>
                     </div>
