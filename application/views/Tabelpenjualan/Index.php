@@ -94,6 +94,7 @@
                                         <th>Produk</th>
                                         <th>Jumlah</th>
                                         <th>Prosentase</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -109,6 +110,9 @@
                                                 <td><?= $item['nama_produk'] ?></td>
                                                 <td><?= $item['qty_produk'] . " " . $item['name_satuan'] ?></td>
                                                 <td><?= number_format($prosentaseRp, 2, '.', ',') ?>%</td>
+                                                <td>
+                                                    <a href="#" class="btn btn-info" data-toggle="modal" data-target="#detail-modal<?= $item['id_produk'] ?>"><i class="fas fa-eye"></i></a>
+                                                </td>
                                             </tr>
                                         <?php endif; ?>
                                     <?php endforeach; ?>
@@ -118,6 +122,7 @@
                                         <th colspan="2">Total</th>
                                         <th><?= $totalQty ?></th>
                                         <th>100%</th>
+                                        <th></th>
                                     </tr>
                                 </tfoot>
                             </table>
