@@ -31,7 +31,7 @@ class MDetailSuratJalan extends CI_Model
         $this->db->select('SUM(qty_produk) AS qty_produk, nama_produk');
         $this->db->join('tb_produk', 'tb_produk.id_produk = tb_detail_surat_jalan.id_produk');
         $this->db->join('tb_satuan', 'tb_satuan.id_satuan = tb_produk.id_satuan');
-        $query = $this->db->get_where('tb_detail_surat_jalan', ['id_produk' => $id_produk, 'id_surat_jalan' => $id_surat_jalan])->row_array();
+        $query = $this->db->get_where('tb_detail_surat_jalan', ['tb_detail_surat_jalan.id_produk' => $id_produk, 'id_surat_jalan' => $id_surat_jalan])->row_array();
         return $query;
     }
 
