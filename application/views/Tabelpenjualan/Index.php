@@ -79,7 +79,7 @@
 
                         $totalQty = "";
                         foreach ($itemTotals as $itemTotal) {
-                            $totalQty .= $itemTotal['qty_produk'] . " " . $itemTotal['satuan_produk'];
+                            $totalQty .= $itemTotal['qty_produk'] . " " . $itemTotal['name_satuan'] . ", ";
                         }
                         ?>
                         <div class="card-body">
@@ -111,7 +111,7 @@
                                 </tbody>
                                 <tfoot>
                                     <tr>
-                                        <th>Total</th>
+                                        <th colspan="2">Total</th>
                                         <th><?= $totalQty ?></th>
                                         <th>100%</th>
                                     </tr>
