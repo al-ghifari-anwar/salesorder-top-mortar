@@ -74,12 +74,16 @@
                         <?php
                         $totalPrice = 0;
                         foreach ($items as $item) {
-                            $totalPrice += $item['harga_produk'] * $item['qty_produk'];
+                            if ($item['harga_produk'] > 1000) {
+                                $totalPrice += $item['harga_produk'] * $item['qty_produk'];
+                            }
                         }
 
                         $totalQty = "";
                         foreach ($itemTotals as $itemTotal) {
-                            $totalQty .= $itemTotal['qty_produk'] . " " . $itemTotal['name_satuan'] . ", ";
+                            if ($itemTotal['harga_produk'] > 1000) {
+                                $totalQty .= $itemTotal['qty_produk'] . " " . $itemTotal['name_satuan'] . ", ";
+                            }
                         }
                         ?>
                         <div class="card-body">
