@@ -104,17 +104,23 @@ class Haloai extends CI_Controller
             $contact['promo_lain'] = $otherPromo;
 
             $contact['norek_pembayaran'] = $city['id_distributor'] == 1 ? '8880762231' : '8881051362';
+            $contact['norek_atas_nama'] = 'PT Top Mortar Indonesia';
 
             if ($city['id_distributor'] == 10) {
                 $contact['norek_pembayaran'] = $city['norek_city'];
+                $contact['norek_atas_nama'] = 'Ari Setyorini';
             } else if ($city['id_distributor'] == 13) {
                 $contact['norek_pembayaran'] = '0184709488';
+                $contact['norek_atas_nama'] = 'Rika Rahmawati';
             } else if ($city['id_distributor'] == 14) {
                 $contact['norek_pembayaran'] = '4922562338';
+                $contact['norek_atas_nama'] = 'Sri Handayani';
             } else if ($city['id_distributor'] == 16) {
                 $contact['norek_pembayaran'] = '8881731312';
+                $contact['norek_atas_nama'] = 'Mei Kusmini';
             } else if ($city['id_distributor'] == 19) {
                 $contact['norek_pembayaran'] = '3680667666';
+                $contact['norek_atas_nama'] = 'Anita';
             }
 
             $produks = $this->db->select('nama_produk, name_satuan, harga_produk, slang_produk, is_default_promo, kelipatan_promo, bonus_promo, img_master_produk')->join('tb_satuan', 'tb_satuan.id_satuan = tb_produk.id_satuan')->join('tb_master_produk', 'tb_master_produk.id_master_produk = tb_produk.id_master_produk')->where('tb_produk.id_city', $contact['id_city'])->get('tb_produk')->result_array();
