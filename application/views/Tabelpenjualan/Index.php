@@ -81,7 +81,7 @@
 
                         $totalQty = "";
                         foreach ($itemTotals as $itemTotal) {
-                            if ($itemTotal['harga_produk'] > 1000) {
+                            if ($itemTotal['nama_produk'] != 'BANNER') {
                                 $totalQty .= $itemTotal['qty_produk'] . " " . $itemTotal['name_satuan'] . ", ";
                             }
                         }
