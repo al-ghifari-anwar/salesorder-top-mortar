@@ -167,6 +167,9 @@
                     <div class="form-group">
                         <label for="">Sumber Rekening</label>
                         <select name="source" id="" class="form-select select2bs4">
+                            <?php if ($this->session->userdata('id_distributor') == 9): ?>
+                                <option value="<?= 'mojokerto' ?>"><?= 'Top Mortar Mojokerto' ?></option>
+                            <?php endif; ?>
                             <option value="<?= $distributor['source_account'] ?>"><?= $distributor['nama_rekening'] ?></option>
                         </select>
                     </div>
