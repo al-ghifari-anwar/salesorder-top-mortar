@@ -1229,8 +1229,10 @@ class Steprenvi extends CI_Controller
                 $days = $operan . $days;
 
                 $id_invoice = $janjiBayar['id_invoice'];
-                $invoice = $this->MInvoice->getById($id_invoice);
-                if ($invoice['status_invoice'] != 'paid') {
+                // $invoice = $this->MInvoice->getById($id_invoice);
+                $invoice = $this->db->join('tb_surat_jalan', 'tb_surat_jalan.id_surat_jalan = tb_invoice.id_surat_jalan')->where('tb_surat_jalan.id_contact', $id_contact)->where('status_invoice', 'waiting')->order_by('date_invoice', 'DESC')->get('tb_invoice')->row_array();
+
+                if ($invoice) {
                     // Jatem Days
                     $jatemInv = date('Y-m-d', strtotime("+30" . " days", strtotime($invoice['date_invoice'])));
 
