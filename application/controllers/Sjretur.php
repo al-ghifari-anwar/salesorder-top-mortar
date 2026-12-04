@@ -57,7 +57,7 @@ class Sjretur extends CI_Controller
         $data['sjretur'] = $this->db->join('tb_contact', 'tb_contact.id_contact = tb_sjretur.id_contact')->where('tb_contact.id_city', $id_city)->where('DATE(date_sjretur) >=', $dateFrom)->where('DATE(date_sjretur) <=', $dateTo)->get('tb_sjretur')->result_array();
         $data['toko'] = $this->MContact->getAll($id_city);
         $data['city'] = $this->MCity->getById($id_city);
-        $data['gudangs'] = $this->db->get_where('tb_gudang_stok', ['id_distributor' => $this->session->userdata('id_distributor')])->result_array();
+        $data['gudangs'] = $this->db->get_where('tb_gudang_stok', ['id_distributor' => $this->session->userdata('group_distributor')])->result_array();
         $data['dateFrom'] = $dateFrom;
         $data['dateTo'] = $dateTo;
         $this->load->view('Theme/Header', $data);
