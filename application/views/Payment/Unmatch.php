@@ -75,7 +75,7 @@
                                                 <a class="btn btn-primary" data-toggle="modal" data-target="#modal-edit<?= $data['id_payment'] ?>" title="Edit"><i class="fas fa-pen"></i></a>
                                                 <a href="<?= base_url('remove-payment/') . $data['id_payment'] ?>" class="btn btn-danger" title="Abaikan"><i class="fas fa-remove-format"></i></a>
                                                 <?php if (in_array($this->session->userdata('id_distributor'), [1, 7, 10, 13, 14, 15, 16, 17, 18, 19, 23])): ?>
-                                                    <a href="<?= base_url('delete-payment/') . $data['id_payment'] ?>" class="btn btn-danger" title="Delete Permanen"><i class="fas fa-trash"></i> Permanently Delete</a>
+                                                    <a href="<?= base_url('delete-payment/') . $data['id_payment'] ?>" class="btn bg-dark" title="Delete Permanen"><i class="fas fa-trash"></i> Permanently Delete</a>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>
