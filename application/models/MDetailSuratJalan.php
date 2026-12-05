@@ -207,6 +207,9 @@ class MDetailSuratJalan extends CI_Model
             $total_sisa_qty_no_bonus = 0;
             $total_qty_bonus = 0;
 
+            //Debug
+            $debugData = [];
+
             foreach ($items as $item) {
                 $id_produk = $item['id_produk'];
                 $produk = $this->db->get_where('tb_produk', ['id_produk' => $id_produk])->row_array();
@@ -220,6 +223,7 @@ class MDetailSuratJalan extends CI_Model
 
                     if ($bonusQty['bonus'] > 0) {
                         $total_qty_bonus += $bonusQty['bonus'];
+                        $total_sisa_qty_no_bonus += $bonusQty['sisa'];
 
                         $this->id_surat_jalan = $id_surat_jalan;
                         $this->id_produk = $item['id_produk'];
@@ -231,6 +235,11 @@ class MDetailSuratJalan extends CI_Model
                         $this->db->insert('tb_detail_surat_jalan', $this);
                     } else {
                         $total_sisa_qty_no_bonus += $bonusQty['sisa'];
+
+                        $debugData[] = [
+                            'type' => 'ADD_SISA',
+                            'val' => $bonusQty['sisa'],
+                        ];
                     }
                 } else {
                     $multiplier = $item['qty_produk'] / $masterProduk['kelipatan_promo'];
@@ -271,6 +280,7 @@ class MDetailSuratJalan extends CI_Model
 
                 if ($bonusQty['bonus'] > 0) {
                     $total_qty_bonus += $bonusQty['bonus'];
+                    $total_sisa_qty_no_bonus = $bonusQty['sisa'];
 
                     $cheapestProduct = $this->getCheapestProduct($id_surat_jalan);
 
