@@ -134,7 +134,7 @@
                                                                     <?php
                                                                     $sj = $this->MSuratJalan->getById($itemSj['id_surat_jalan']);
                                                                     $qtyItem = $this->MDetailSuratJalan->getByIdProdukAndSj($item['id_produk'], $sj['id_surat_jalan']);
-                                                                    $totalQty += $totalQty;
+                                                                    $totalQty += $qtyItem;
                                                                     ?>
                                                                     <div class="col-lg-3 col-6">
                                                                         <div class="small-box bg-light">
