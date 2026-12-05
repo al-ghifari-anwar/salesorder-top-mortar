@@ -286,8 +286,12 @@ class Steprenvi extends CI_Controller
                 $days = $operan . $days;
 
                 $id_invoice = $janjiBayar['id_invoice'];
-                $invoice = $this->MInvoice->getById($id_invoice);
-                if ($invoice['status_invoice'] != 'paid') {
+                // $invoice = $this->MInvoice->getById($id_invoice);
+
+                $invoice = $this->db->join('tb_surat_jalan', 'tb_surat_jalan.id_surat_jalan = tb_invoice.id_surat_jalan')->where('tb_surat_jalan.id_contact', $id_contact)->where('status_invoice', 'waiting')->order_by('date_invoice', 'DESC')->get('tb_invoice')->row_array();
+
+                if ($invoice) {
+                    // if ($invoice['status_invoice'] != 'paid') {
                     // Jatem Days
                     $jatemInv = date('Y-m-d', strtotime("+30" . " days", strtotime($invoice['date_invoice'])));
 
@@ -308,7 +312,7 @@ class Steprenvi extends CI_Controller
                     }
                     $daysInvJatem = $operanInvJatem . $daysInvJatem;
 
-                    $payment = $this->db->query("SELECT SUM(amount_payment) AS amount_payment FROM tb_payment WHERE id_invoice = '$id_invoice'")->row_array();
+                    $payment = $this->db->query("SELECT SUM(amount_payment) AS amount_payment FROM tb_payment WHERE id_invoice = '$id_invoice' AND id_invoice != 0")->row_array();
                     $amountPayment = $payment == null ? 0 : $payment['amount_payment'];
                     $sisaHutang = $invoice['total_invoice'] - $amountPayment;
 
