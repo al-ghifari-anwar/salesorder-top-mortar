@@ -128,10 +128,13 @@
                                                         </div>
                                                         <div class="modal-body">
                                                             <div class="row">
-                                                                <?php foreach ($itemSjs as $itemSj): ?>
+                                                                <?php
+                                                                $totalQty = 0;
+                                                                foreach ($itemSjs as $itemSj): ?>
                                                                     <?php
                                                                     $sj = $this->MSuratJalan->getById($itemSj['id_surat_jalan']);
                                                                     $qtyItem = $this->MDetailSuratJalan->getByIdProdukAndSj($item['id_produk'], $sj['id_surat_jalan']);
+                                                                    $totalQty += $totalQty;
                                                                     ?>
                                                                     <div class="col-lg-3 col-6">
                                                                         <div class="small-box bg-light">
@@ -145,6 +148,13 @@
                                                                         </div>
                                                                     </div>
                                                                 <?php endforeach; ?>
+                                                                <div class="col-lg-12 col-12">
+                                                                    <div class="small-box bg-light">
+                                                                        <div class="inner">
+                                                                            <p>Total Qty: <?= $totalQty ?></p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
