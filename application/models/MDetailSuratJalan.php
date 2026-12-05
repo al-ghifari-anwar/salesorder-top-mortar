@@ -350,6 +350,11 @@ class MDetailSuratJalan extends CI_Model
                 }
                 // }
             }
+
+            return [
+                'bonus' => $total_qty_bonus,
+                'sisa' => $total_sisa_qty_no_bonus,
+            ];
         }
     }
 

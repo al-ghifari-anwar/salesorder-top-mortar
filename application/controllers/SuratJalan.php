@@ -511,7 +511,7 @@ class SuratJalan extends CI_Controller
     {
         $suratjalan = $this->MSuratJalan->getById($id);
 
-        $this->MDetailSuratJalan->setBonusItem($id, $suratjalan['id_promo'], $suratjalan['id_city']);
+        $addBonus = $this->MDetailSuratJalan->setBonusItem($id, $suratjalan['id_promo'], $suratjalan['id_city']);
 
         // $wa_token = 'xz5922BoBI6I9ECLKVZjPMm-7-0sqx0cjIqVVeuWURI';
         // $wa_token = '_GEJodr1x8u7-nSn4tZK2hNq0M5CARkRp_plNdL2tFw';
@@ -607,7 +607,7 @@ class SuratJalan extends CI_Controller
         if ($status == "success") {
             $this->db->update('tb_surat_jalan', ['is_finished' => 1], ['id_surat_jalan' => $suratjalan['id_surat_jalan']]);
 
-            $this->session->set_flashdata('success', "Surat jalan berhasil dibuat!");
+            $this->session->set_flashdata('success', "Surat jalan berhasil dibuat!" . json_encode($addBonus));
             redirect('suratjalan/' . $suratjalan['id_city']);
         } else {
             $this->db->update('tb_surat_jalan', ['is_finished' => 1], ['id_surat_jalan' => $suratjalan['id_surat_jalan']]);
