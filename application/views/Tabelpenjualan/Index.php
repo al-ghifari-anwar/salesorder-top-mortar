@@ -129,12 +129,12 @@
                                                         <div class="modal-body">
                                                             <div class="row">
                                                                 <?php
-                                                                $totalQty = 0;
+                                                                $totalQtyModal = 0;
                                                                 foreach ($itemSjs as $itemSj): ?>
                                                                     <?php
                                                                     $sj = $this->MSuratJalan->getById($itemSj['id_surat_jalan']);
                                                                     $qtyItem = $this->MDetailSuratJalan->getByIdProdukAndSj($item['id_produk'], $sj['id_surat_jalan']);
-                                                                    $totalQty += $qtyItem['qty_produk'];
+                                                                    $totalQtyModal += $qtyItem['qty_produk'];
                                                                     ?>
                                                                     <div class="col-lg-3 col-6">
                                                                         <div class="small-box bg-light">
@@ -151,7 +151,7 @@
                                                                 <div class="col-lg-12 col-12">
                                                                     <div class="small-box bg-light">
                                                                         <div class="inner">
-                                                                            <p>Total Qty: <?= $totalQty ?></p>
+                                                                            <p>Total Qty: <?= $totalQtyModal ?></p>
                                                                         </div>
                                                                     </div>
                                                                 </div>
