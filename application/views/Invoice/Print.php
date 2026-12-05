@@ -224,7 +224,7 @@ $distributor = $this->db->get_where('tb_distributor', ['id_distributor' => $sura
                                     $jatuhTempo = date('Y-m-d', strtotime("+30 days", strtotime($invoice['date_invoice'])));
                                 }
                             } else {
-                                $jatuhTempo = date('Y-m-d', strtotime("+3 days", strtotime($invoice['date_invoice'])));
+                                $jatuhTempo = date('Y-m-d', strtotime("+0 days", strtotime($invoice['date_invoice'])));
                             }
                             ?>
                             <?= date('d M Y', strtotime($jatuhTempo)) ?>
@@ -416,15 +416,33 @@ $distributor = $this->db->get_where('tb_distributor', ['id_distributor' => $sura
                     </tr>
                     <tr>
                         <td class="border text-center">
-                            <?php if ($store['termin_payment'] == 0 || $store['termin_payment'] == 1 || $store['termin_payment'] == 2) { ?>
-                                <?= "COD" ?>
-                            <?php } else { ?>
-                                <?= $store['termin_payment'] . " Hari" ?>
-                            <?php } ?>
+                            <?php
+                            if ($invoice['is_cod'] == 0) {
+                                // 
+                                if ($store['termin_payment'] > 30) {
+                                    echo $store['termin_payment'] . " Hari";
+                                } else {
+                                    echo "30 Hari";
+                                }
+                            } else {
+                                echo "COD";
+                            }
+                            ?>
                         </td>
                         <td class="border text-center">
                             <?php
                             $jatuhTempo = date('d M Y', strtotime("+" . $store['termin_payment'] . " days", strtotime($invoice['date_invoice'])));
+
+                            if ($invoice['is_cod'] == 0) {
+                                // 
+                                if ($store['termin_payment'] > 30) {
+                                    $jatuhTempo = date('Y-m-d', strtotime("+" . $store['termin_payment'] . " days", strtotime($invoice['date_invoice'])));
+                                } else {
+                                    $jatuhTempo = date('Y-m-d', strtotime("+30 days", strtotime($invoice['date_invoice'])));
+                                }
+                            } else {
+                                $jatuhTempo = date('Y-m-d', strtotime("+0 days", strtotime($invoice['date_invoice'])));
+                            }
                             ?>
                             <?= date('d M Y', strtotime($jatuhTempo)) ?>
                         </td>
