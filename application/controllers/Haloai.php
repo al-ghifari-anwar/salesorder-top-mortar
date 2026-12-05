@@ -709,6 +709,7 @@ class Haloai extends CI_Controller
 
                             if ($bonusQty['bonus'] > 0) {
                                 $total_qty_bonus += $bonusQty['bonus'];
+                                $total_sisa_qty_no_bonus += $bonusQty['sisa'];
 
                                 $sjDetailData = [
                                     'id_surat_jalan' => $id_surat_jalan,
@@ -756,6 +757,7 @@ class Haloai extends CI_Controller
 
                     if ($bonusQty['bonus'] > 0) {
                         $total_qty_bonus += $bonusQty['bonus'];
+                        $total_sisa_qty_no_bonus = $bonusQty['sisa'];
 
                         $cheapestProduct = $this->MDetailSuratJalan->getCheapestProduct($id_surat_jalan);
 
