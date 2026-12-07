@@ -106,6 +106,8 @@ class Manualvisit extends CI_Controller
                 }
             }
 
+            $this->db->query("UPDATE tb_step_renvi SET is_visited = 1, visit_date = '$visitDate' WHERE id_contact = '$id_contact'");
+
             // Notif to customer
             // $wa_token = $getQontak['token'];
             // $template_id = '9241bf86-ae94-4aa8-8975-551409af90b9';
