@@ -107,7 +107,7 @@ class Manualvisit extends CI_Controller
                 }
             }
 
-            $this->db->query("UPDATE tb_step_renvi SET is_visited = 1, date_step_visit = '$visitDate' WHERE id_contact = '$id_contact'");
+            $this->db->query("UPDATE tb_step_renvi SET is_visited = 1, date_step_renvi = '$visitDate' WHERE id_contact = '$id_contact'");
 
             // Notif to customer
             // $wa_token = $getQontak['token'];
