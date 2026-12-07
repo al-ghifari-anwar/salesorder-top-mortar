@@ -85,7 +85,8 @@ class Manualvisit extends CI_Controller
             'is_manual' => 1,
             'manual_user' => $manual_user,
             'is_pay' => $is_pay,
-            'pay_value' => $pay_value
+            'pay_value' => $pay_value,
+            'is_approved' => 1,
         ];
 
         $insert = $this->db->insert('tb_visit', $data);
