@@ -125,6 +125,14 @@ class MContact extends CI_Model
         return $query;
     }
 
+    public function getAllDefaultByGroup()
+    {
+        $this->db->join('tb_city', 'tb_city.id_city = tb_contact.id_city', 'LEFT');
+        $this->db->order_by('tb_contact.created_at', 'desc');
+        $query = $this->db->get_where('tb_contact', ['group_city' => $this->session->userdata('id_distributor')])->result_array();
+        return $query;
+    }
+
     public function getAllByStatus($store_status)
     {
         $this->db->join('tb_city', 'tb_city.id_city = tb_contact.id_city', 'LEFT');

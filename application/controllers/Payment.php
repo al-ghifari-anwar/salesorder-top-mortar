@@ -29,10 +29,17 @@ class Payment extends CI_Controller
         $data['menuGroup'] = 'Pembayaran';
         $data['menu'] = 'RincianPembayaran';
         $data['city'] = $this->MCity->getAll();
+        if ($this->session->userdata('id_distributor') == 1) {
+            $data['city'] = $this->MCity->getByGroup();
+        }
+
         if ($this->session->userdata('level_user') == 'admin_c') {
             $data['toko'] = $this->MContact->getAll($this->session->userdata('id_city'));
         } else {
             $data['toko'] = $this->MContact->getAllDefault();
+            if ($this->session->userdata('id_distributor') == 1) {
+                $data['toko'] = $this->MContact->getAllDefaultByGroup();
+            }
         }
         $this->load->view('Theme/Header', $data);
         $this->load->view('Theme/Menu');
