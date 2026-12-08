@@ -219,7 +219,11 @@ class MInvoice extends CI_Model
         if ($id_city != 0) {
             $this->db->where('tb_city.id_city', $id_city);
         }
-        $query = $this->db->get_where('tb_invoice', ['status_invoice' => 'waiting', 'id_distributor' => $id_distributor])->result_array();
+        if ($this->session->userdata('id_distributor') == 1) {
+            $query = $this->db->get_where('tb_invoice', ['status_invoice' => 'waiting', 'group_city' => $id_distributor])->result_array();
+        } else {
+            $query = $this->db->get_where('tb_invoice', ['status_invoice' => 'waiting', 'id_distributor' => $id_distributor])->result_array();
+        }
         // echo $this->db->last_query();
         // die;
         return $query;
@@ -234,7 +238,11 @@ class MInvoice extends CI_Model
         if ($id_city != 0) {
             $this->db->where('tb_contact.id_city', $id_city);
         }
-        $query = $this->db->get_where('tb_invoice', ['status_invoice' => 'waiting', 'id_distributor' => $id_distributor])->result_array();
+        if ($this->session->userdata('id_distributor') == 1) {
+            $query = $this->db->get_where('tb_invoice', ['status_invoice' => 'waiting', 'group_city' => $id_distributor])->result_array();
+        } else {
+            $query = $this->db->get_where('tb_invoice', ['status_invoice' => 'waiting', 'id_distributor' => $id_distributor])->result_array();
+        }
         // echo $this->db->last_query();
         // die;
         return $query;
