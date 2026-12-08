@@ -15,6 +15,12 @@ class MCity extends CI_Model
         return $query;
     }
 
+    public function getByGroup()
+    {
+        $query = $this->db->get_where('tb_city', ['group_city' => $this->session->userdata('group_distributor')])->result_array();
+        return $query;
+    }
+
     public function getAllNoLogin()
     {
         $this->db->join('tb_distributor', 'tb_distributor.id_distributor = tb_city.id_distributor');

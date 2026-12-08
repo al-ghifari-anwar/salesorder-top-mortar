@@ -32,6 +32,9 @@ class SuratJalan extends CI_Controller
             $data['city'] = $this->db->get_where('tb_city', ['id_city' => $this->session->userdata('id_city')])->result_array();
         } else {
             $data['city'] = $this->MCity->getAll();
+            if ($this->session->userdata('id_distributor') == 1) {
+                $data['city'] = $this->MCity->getByGroup();
+            }
         }
         $this->load->view('Theme/Header', $data);
         $this->load->view('Theme/Menu');
