@@ -37,6 +37,9 @@ class Piutang extends CI_Controller
             $data['city'] = $this->db->like('nama_city', $nama_city)->get_where('tb_city', ['id_distributor' => $this->session->userdata('id_distributor')])->result_array();
         } else {
             $data['city'] = $this->MCity->getAll();
+            if ($this->session->userdata('id_distributor') == 1) {
+                $data['city'] = $this->MCity->getByGroup();
+            }
         }
         $this->load->view('Theme/Header', $data);
         $this->load->view('Theme/Menu');
@@ -59,6 +62,9 @@ class Piutang extends CI_Controller
             $data['city'] = $this->db->like('nama_city', $nama_city)->get_where('tb_city', ['id_distributor' => $this->session->userdata('id_distributor')])->result_array();
         } else {
             $data['city'] = $this->MCity->getAll();
+            if ($this->session->userdata('id_distributor') == 1) {
+                $data['city'] = $this->MCity->getByGroup();
+            }
         }
         $this->load->view('Theme/Header', $data);
         $this->load->view('Theme/Menu');
@@ -162,6 +168,9 @@ class Piutang extends CI_Controller
             $data['city'] = $this->db->like('nama_city', $nama_city)->get_where('tb_city', ['id_distributor' => $this->session->userdata('id_distributor')])->result_array();
         } else {
             $data['city'] = $this->MCity->getAll();
+            if ($this->session->userdata('id_distributor') == 1) {
+                $data['city'] = $this->MCity->getByGroup();
+            }
         }
         $this->load->view('Theme/Header', $data);
         $this->load->view('Theme/Menu');
