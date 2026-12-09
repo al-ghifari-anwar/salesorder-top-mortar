@@ -816,6 +816,7 @@
                                                             <?php
                                                             $this->db->join('tb_contact', 'tb_contact.id_contact = tb_surat_jalan.id_contact');
                                                             $this->db->join('tb_city', 'tb_city.id_city = tb_contact.id_city');
+                                                            $sjNotClosing = $this->db->get_where("tb_surat_jalan", ['is_closing' => 0, 'tb_city.id_distributor' => $this->session->userdata('id_distributor')]);
                                                             if ($this->session->userdata('id_distributor') == 1) {
                                                                 $sjNotClosing = $this->db->get_where('tb_surat_jalan', ['is_closing' => 0, 'tb_city.group_city' => $this->session->userdata('id_distributor')])->result_array();
                                                             } else {
