@@ -67,7 +67,11 @@ class MSuratJalan extends CI_Model
             $this->db->where('tb_city.id_city', $this->session->userdata('id_city'));
         }
         $this->db->order_by('id_surat_jalan', 'desc');
-        $query = $this->db->get_where('tb_surat_jalan', ['is_closing' => 0, 'tb_city.id_distributor' => $this->session->userdata('id_distributor')])->result_array();
+        if ($this->session->userdata('id_distributor') == 1) {
+            $query = $this->db->get_where('tb_surat_jalan', ['is_closing' => 0, 'tb_city.group_city' => $this->session->userdata('id_distributor')])->result_array();
+        } else {
+            $query = $this->db->get_where('tb_surat_jalan', ['is_closing' => 0, 'tb_city.id_distributor' => $this->session->userdata('id_distributor')])->result_array();
+        }
         return $query;
     }
 
