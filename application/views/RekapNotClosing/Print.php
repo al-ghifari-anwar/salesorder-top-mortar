@@ -95,6 +95,11 @@
                     <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
                         <?php
                         $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDatePerItem(date('Y-m-d'), $city['id_city'], $produk['nama_produk']);
+
+                        if ($city['nama_city'] === 'Jogjakarta 2') {
+                            echo json_encode($produkCity);
+                            die;
+                        }
                         ?>
                         <td class="text-center"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
                     <?php endif; ?>
