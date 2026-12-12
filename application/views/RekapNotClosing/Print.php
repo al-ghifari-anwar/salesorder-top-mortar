@@ -94,7 +94,7 @@
                 <?php foreach ($citys as $city): ?>
                     <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
                         <?php
-                        $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), $city['id_city']);
+                        $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDatePerItem(date('Y-m-d'), $city['id_city'], $produk['nama_produk']);
                         ?>
                         <td class="text-center"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
                     <?php endif; ?>
