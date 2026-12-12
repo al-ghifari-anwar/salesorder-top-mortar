@@ -133,7 +133,7 @@ class MDetailSuratJalan extends CI_Model
             $this->db->where('nama_produk', $nama_produk);
         }
         $this->db->group_by('tb_produk.nama_produk');
-        $query = $this->db->get_where('tb_detail_surat_jalan', ['tb_surat_jalan.is_closing' => 0, 'DATE(tb_surat_jalan.dalivery_date) >= ' => $date])->result_array();
+        $query = $this->db->get_where('tb_detail_surat_jalan', ['tb_surat_jalan.is_closing' => 0, 'DATE(tb_surat_jalan.dalivery_date) >= ' => $date])->row_array();
 
         return $query;
     }
