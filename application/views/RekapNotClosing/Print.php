@@ -79,7 +79,9 @@
             <th style="border-bottom: 1px solid black;">No.</th>
             <th style="border-bottom: 1px solid black;">Produk</th>
             <?php foreach ($citys as $city): ?>
-                <th style="border-bottom: 1px solid black;"><?= $city['nama_city'] ?></th>
+                <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
+                    <th style="border-bottom: 1px solid black;"><?= $city['nama_city'] ?></th>
+                <?php endif; ?>
             <?php endforeach; ?>
             <th style="border-bottom: 1px solid black;">Total</th>
         </tr>
