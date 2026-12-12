@@ -26,7 +26,7 @@ class RekapNotClosing extends CI_Controller
         $data['menuGroup'] = '';
         $data['menu'] = 'RekapNotClosing';
 
-        $data['citys'] = $this->db->get_where('tb_city', ['group_city' => 1])->result_array();
+        $data['citys'] = $this->db->order_by('nama_city', 'ASC')->get_where('tb_city', ['group_city' => 1])->result_array();
 
         $this->load->view('RekapNotClosing/Print', $data);
 
