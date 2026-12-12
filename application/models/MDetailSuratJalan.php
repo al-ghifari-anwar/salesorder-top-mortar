@@ -93,6 +93,26 @@ class MDetailSuratJalan extends CI_Model
         return $query;
     }
 
+    public function getNotClosingItemsByDateGlobal($date = null)
+    {
+        $this->db->select("nama_produk, SUM(qty_produk) AS qty_produk, tb_produk.id_produk, name_satuan");
+        $this->db->join('tb_produk', 'tb_produk.id_produk = tb_detail_surat_jalan.id_produk');
+        $this->db->join('tb_surat_jalan', 'tb_surat_jalan.id_surat_jalan = tb_detail_surat_jalan.id_surat_jalan');
+        $this->db->join('tb_city', 'tb_city.id_city = tb_produk.id_city');
+        $this->db->join('tb_satuan', 'tb_satuan.id_satuan = tb_produk.id_satuan');
+        if ($this->session->userdata('level_user') == 'admin_c') {
+            $this->db->where('tb_city.id_city', $this->session->userdata('id_city'));
+        }
+        $this->db->where('tb_city.group_city', 1);
+        // if ($id_city != null) {
+        //     $this->db->where('tb_city.id_city', $id_city);
+        // }
+        $this->db->group_by('tb_produk.nama_produk');
+        $query = $this->db->get_where('tb_detail_surat_jalan', ['tb_surat_jalan.is_closing' => 0, 'DATE(tb_surat_jalan.dalivery_date) >= ' => $date, 'id_distributor' => $this->session->userdata('id_distributor')])->result_array();
+
+        return $query;
+    }
+
     public function getSoldItemsGlobalForTotal($id_city = null)
     {
         $this->db->select("nama_produk, SUM(qty_produk) AS qty_produk, tb_produk.id_produk, name_satuan");

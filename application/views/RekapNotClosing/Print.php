@@ -85,6 +85,20 @@
             <?php endforeach; ?>
             <th style="border-bottom: 1px solid black;">Total</th>
         </tr>
+        <?php
+        $no = 1;
+        foreach ($produks as $produk): ?>
+            <tr>
+                <td class="text-center"><?= $no++; ?></td>
+                <td><?= $produk['nama_produk'] ?></td>
+                <?php foreach ($citys as $city): ?>
+                    <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
+                        <th style="border-bottom: 1px solid black;"><?= $city['nama_city'] ?></th>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+                <td><?= $produk['qty_produk'] ?></td>
+            </tr>
+        <?php endforeach; ?>
     </table>
 </body>
 
