@@ -93,7 +93,10 @@
                 <td><?= $produk['nama_produk'] ?></td>
                 <?php foreach ($citys as $city): ?>
                     <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
-                        <td class="text-center">0</td>
+                        <?php
+                        $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), $city['id_city']);
+                        ?>
+                        <td class="text-center"><?= $produkCity['qty_produk'] ?></td>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 <td><?= $produk['qty_produk'] ?></td>

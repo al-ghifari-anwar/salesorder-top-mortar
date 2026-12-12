@@ -27,7 +27,7 @@ class RekapNotClosing extends CI_Controller
         $data['menu'] = 'RekapNotClosing';
 
         $data['citys'] = $this->db->order_by('nama_city', 'ASC')->get_where('tb_city', ['group_city' => 1])->result_array();
-        $data['produks'] = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'));
+        $data['produks'] = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), null);
 
         $this->load->view('RekapNotClosing/Print', $data);
 

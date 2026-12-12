@@ -93,7 +93,7 @@ class MDetailSuratJalan extends CI_Model
         return $query;
     }
 
-    public function getNotClosingItemsByDateGlobal($date = null)
+    public function getNotClosingItemsByDateGlobal($date = null, $id_city = null)
     {
         $this->db->select("nama_produk, SUM(qty_produk) AS qty_produk, tb_produk.id_produk, name_satuan");
         $this->db->join('tb_produk', 'tb_produk.id_produk = tb_detail_surat_jalan.id_produk');
@@ -103,10 +103,11 @@ class MDetailSuratJalan extends CI_Model
         if ($this->session->userdata('level_user') == 'admin_c') {
             $this->db->where('tb_city.id_city', $this->session->userdata('id_city'));
         }
-        $this->db->where('tb_city.group_city', 1);
-        // if ($id_city != null) {
-        //     $this->db->where('tb_city.id_city', $id_city);
-        // }
+        if ($id_city != null) {
+            $this->db->where('tb_city.id_city', $id_city);
+        } else {
+            $this->db->where('tb_city.group_city', 1);
+        }
         $this->db->group_by('tb_produk.nama_produk');
         $query = $this->db->get_where('tb_detail_surat_jalan', ['tb_surat_jalan.is_closing' => 0, 'DATE(tb_surat_jalan.dalivery_date) >= ' => $date])->result_array();
 
