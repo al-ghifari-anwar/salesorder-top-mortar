@@ -93,7 +93,7 @@
                 <td><?= $produk['nama_produk'] ?></td>
                 <?php foreach ($citys as $city): ?>
                     <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
-                        <th style="border-bottom: 1px solid black;"><?= $city['nama_city'] ?></th>
+                        <td class="text-center">0</td>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 <td><?= $produk['qty_produk'] ?></td>
