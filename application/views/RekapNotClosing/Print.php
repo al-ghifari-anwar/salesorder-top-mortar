@@ -96,10 +96,10 @@
                         <?php
                         $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDatePerItem(date('Y-m-d'), $city['id_city'], $produk['nama_produk']);
 
-                        if ($city['nama_city'] === 'Jogjakarta 2') {
-                            echo json_encode($produkCity);
-                            die;
-                        }
+                        // if ($city['nama_city'] === 'Jogjakarta 2') {
+                        //     echo json_encode($produkCity);
+                        //     die;
+                        // }
                         ?>
                         <td class="text-center"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
                     <?php endif; ?>
