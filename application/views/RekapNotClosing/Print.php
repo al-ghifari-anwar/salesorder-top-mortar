@@ -74,7 +74,7 @@
     <h3 class="text-center"><?= $this->session->userdata('full_name') ?></h3>
     <h3 class="text-center"><?= date('d F Y') . ' - ' . date('H:i:s') ?></h3>
     <h1 class="text-center">Pendingan Kiriman</h1>
-    <table>
+    <table class="border">
         <tr class="border">
             <th style="border-bottom: 1px solid black;" class="border">No.</th>
             <th style="border-bottom: 1px solid black;" class="border">Produk</th>
@@ -88,7 +88,7 @@
         <?php
         $no = 1;
         foreach ($produks as $produk): ?>
-            <tr>
+            <tr class="border">
                 <td class="text-center border"><?= $no++; ?></td>
                 <td class="border"><?= $produk['nama_produk'] ?></td>
                 <?php foreach ($citys as $city): ?>
