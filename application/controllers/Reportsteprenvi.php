@@ -106,6 +106,99 @@ class Reportsteprenvi extends CI_Controller
         // $user = $this->db->get_where('tb_user', ['id_user' => $this->session->userdata('id_user')])->row_array();
     }
 
+    public function sendNotif()
+    {
+        $chatId = "-1003589286815";
+
+        $date = date('Y-m-d');
+
+        $citys = $this->db->where('is_notif_jadwal', 1)->get('tb_city')->result_array();
+
+        foreach ($citys as $city) {
+            $id_city = $city['id_city'];
+
+            $data['city'] = $this->MCity->getById($id_city);
+
+            $cluster = 0;
+            if (date('D', strtotime($date)) == 'Mon' || date('D', strtotime($date)) == 'Thu') {
+                $cluster = 1;
+            } else if (date('D', strtotime($date)) == 'Tue' || date('D', strtotime($date)) == 'Fri') {
+                $cluster = 2;
+            } else if (date('D', strtotime($date)) == 'Wed' || date('D', strtotime($date)) == 'Sat') {
+                $cluster = 3;
+            }
+
+            if (date('D', strtotime($date)) == 'Mon') {
+                $dayName = 'senin';
+            } else if (date('D', strtotime($date)) == 'Tue') {
+                $dayName = 'selasa';
+            } else if (date('D', strtotime($date)) == 'Wed') {
+                $dayName = 'rabu';
+            } else if (date('D', strtotime($date)) == 'Thu') {
+                $dayName = 'kamis';
+            } else if (date('D', strtotime($date)) == 'Fri') {
+                $dayName = 'jumat';
+            } else if (date('D', strtotime($date)) == 'Sat') {
+                $dayName = 'sabtu';
+            }
+
+            $data['cluster'] = $cluster;
+            $data['dayName'] = $dayName;
+            $data['date'] = $date;
+
+            $this->db->join('tb_contact', 'tb_contact.id_contact = tb_step_renvi.id_contact');
+            $data['jadwalVisits'] = $this->db->get_where('tb_step_renvi', ['DATE(date_step_renvi)' => $date, 'tb_step_renvi.id_city' => $id_city, 'tb_step_renvi.cluster_step_renvi' => $cluster])->result_array();
+
+            // $tambahanVisit = $this->db->join('tb_contact', 'tb_contact.id_contact = tb_visit.id_contact')->where('tb_contact.id_city', $id_city)->where("tb_visit.id_contact NOT IN (SELECT id_contact FROM tb_step_renvi WHERE date_step_renvi = '$date')", null, true)->where_not_in('source_visit', ['mg', 'absen_in', 'absen_in_store', 'absen_in_bc'])->where('DATE(tb_visit.date_visit)', $date)->get('tb_visit')->result_array();
+
+            // echo $this->db->last_query();
+            // echo "<br>";
+            // echo json_encode($tambahanVisit);
+            // die;
+
+            // $data['tambahanVisits'] = $this->db->join('tb_contact', 'tb_contact.id_contact = tb_visit.id_contact')->where('tb_contact.id_city', $id_city)->where("tb_visit.id_contact NOT IN (SELECT id_contact FROM tb_step_renvi WHERE date_step_renvi = '$date')", null, true)->where_not_in('source_visit', ['mg', 'absen_in', 'absen_in_store', 'absen_in_bc'])->where('DATE(tb_visit.date_visit)', $date)->get('tb_visit')->result_array();
+
+            // $this->load->view('Reportjadwalvisit/Print', $data);
+
+            // Buat direktori penyimpanan sementara
+            // $folderPath = FCPATH . 'assets/tmp/renvis/';
+            // Nama file berdasarkan invoice ID + timestamp
+            // $fileName = 'renvi_' . $this->session->userdata('id_user') . '_' . time() . '.pdf';
+            // $filePath = $folderPath . $fileName;
+
+            // $mpdf = new \Mpdf\Mpdf(['format' => 'A4']);
+            // $mpdf->SetMargins(0, 0, 5);
+            // $html = $this->load->view('Reportsteprenvi/Print', $data, true);
+            // $mpdf->AddPage('P');
+            // $mpdf->WriteHTML($html);
+            // $mpdf->Output();
+            // $mpdf->Output($filePath, \Mpdf\Output\Destination::FILE);
+
+            // $user = $this->db->get_where('tb_user', ['id_user' => $this->session->userdata('id_user')])->row_array();
+
+            // Buat direktori penyimpanan sementara
+            $folderPath = FCPATH . 'assets/tmp/report_visit/';
+            // Nama file berdasarkan invoice ID + timestamp
+            $fileName = "report_visit_" . $city['nama_city'] . '_' . date('d F Y') . '_' . time() . '.pdf';
+            $filePath = $folderPath . $fileName;
+            $fileUrl = "https://order.topmortarindonesia.com/assets/tmp/report_visit/" . $fileName;
+
+            $mpdf = new \Mpdf\Mpdf(['format' => 'A4']);
+            $mpdf->SetMargins(0, 0, 5);
+            $html = $this->load->view('Reportsteprenvi/Print', $data, true);
+            $mpdf->AddPage('P');
+            $mpdf->WriteHTML($html);
+            // $mpdf->Output();
+            $mpdf->Output($filePath, \Mpdf\Output\Destination::FILE);
+
+            $message = "*Report Advanced Visit*\nKota: *" . $city['nama_city'] . "*\nTanggal: *" . date('d F Y') . "*";
+
+            $send = $this->HTelegram->sendDocumentGroup($chatId, $message, $fileUrl);
+
+            array_push($resposneTele, $send);
+        }
+    }
+
     public function confirmVisit()
     {
         $date = date('Y-m-d');

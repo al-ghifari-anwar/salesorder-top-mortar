@@ -422,6 +422,7 @@ $route['jadwalvisit/notif'] = 'Jadwalvisit/sendNotif';
 $route['reportjadwalvisit/notif'] = 'Reportjadwalvisit/sendNotif';
 $route['reportjadwalvisit/confirm'] = 'Reportjadwalvisit/confirmVisit';
 $route['reportsteprenvi/confirm'] = 'Reportsteprenvi/confirmVisit';
+$route['reportsteprenvi/notif'] = 'Reportsteprenvi/sendNotif';
 // Add Jadwal Visit
 $route['add-jadwalvisit'] = "AddJadwalVisit/index";
 $route['add-jadwalvisit/(:num)'] = 'AddJadwalVisit/list/$1';
