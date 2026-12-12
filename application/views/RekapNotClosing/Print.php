@@ -75,22 +75,22 @@
     <h3 class="text-center"><?= date('d F Y') . ' - ' . date('H:i:s') ?></h3>
     <h1 class="text-center">Pendingan Kiriman</h1>
     <table>
-        <tr>
-            <th style="border-bottom: 1px solid black;">No.</th>
-            <th style="border-bottom: 1px solid black;">Produk</th>
+        <tr class="border">
+            <th style="border-bottom: 1px solid black;" class="border">No.</th>
+            <th style="border-bottom: 1px solid black;" class="border">Produk</th>
             <?php foreach ($citys as $city): ?>
                 <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
-                    <th style="border-bottom: 1px solid black;"><?= $city['nama_city'] ?></th>
+                    <th style="border-bottom: 1px solid black;" class="border"><?= $city['nama_city'] ?></th>
                 <?php endif; ?>
             <?php endforeach; ?>
-            <th style="border-bottom: 1px solid black;">Total</th>
+            <th style="border-bottom: 1px solid black;" class="border">Total</th>
         </tr>
         <?php
         $no = 1;
         foreach ($produks as $produk): ?>
             <tr>
-                <td class="text-center"><?= $no++; ?></td>
-                <td><?= $produk['nama_produk'] ?></td>
+                <td class="text-center border"><?= $no++; ?></td>
+                <td class="border"><?= $produk['nama_produk'] ?></td>
                 <?php foreach ($citys as $city): ?>
                     <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
                         <?php
@@ -101,10 +101,10 @@
                         //     die;
                         // }
                         ?>
-                        <td class="text-center"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
+                        <td class="text-center border"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
                     <?php endif; ?>
                 <?php endforeach; ?>
-                <td><?= $produk['qty_produk'] ?></td>
+                <td class="border"><?= $produk['qty_produk'] ?></td>
             </tr>
         <?php endforeach; ?>
     </table>
