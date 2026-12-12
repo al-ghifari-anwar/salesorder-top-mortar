@@ -96,7 +96,7 @@
                         <?php
                         $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), $city['id_city']);
                         ?>
-                        <td class="text-center"><?= $produkCity['qty_produk'] ?></td>
+                        <td class="text-center"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 <td><?= $produk['qty_produk'] ?></td>
