@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendingan Kiriman</title>
+</head>
+
+<body>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+        }
+
+        .border {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        .border-r {
+            border-right: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        table,
+        th,
+        td {
+            padding: 5px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        .column {
+            float: left;
+            width: 50%;
+        }
+
+        /* Clear floats after the columns */
+        .row:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-up {
+            vertical-align: top;
+        }
+
+        .text-bot {
+            vertical-align: bottom;
+        }
+
+        .page {
+            height: 50%;
+        }
+    </style>
+    <h3 class="text-center"><?= $this->session->userdata('full_name') ?></h3>
+    <h3 class="text-center"><?= date('d F Y') . ' - ' . date('H:i:s') ?></h3>
+    <h1 class="text-center">Pendingan Kiriman</h1>
+    <table>
+        <tr>
+            <th style="border-bottom: 1px solid black;">No.</th>
+            <th style="border-bottom: 1px solid black;">Produk</th>
+            <?php foreach ($citys as $city): ?>
+                <th style="border-bottom: 1px solid black;"><?= $city['nama_city'] ?></th>
+            <?php endforeach; ?>
+            <th style="border-bottom: 1px solid black;">Total</th>
+        </tr>
+    </table>
+</body>
+
+</html>
