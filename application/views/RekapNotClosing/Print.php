@@ -109,10 +109,6 @@
                         <?php
                         $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDatePerItem(date('Y-m-d'), $city['id_city'], $produk['nama_produk']);
 
-                        // if ($city['nama_city'] === 'Jogjakarta 2') {
-                        //     echo json_encode($produkCity);
-                        //     die;
-                        // }
                         $textColor = '';
                         if ($produkCity) {
                             if ($produkCity['qty_produk'] > 0) {

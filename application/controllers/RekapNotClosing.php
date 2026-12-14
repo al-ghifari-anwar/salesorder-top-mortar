@@ -29,24 +29,24 @@ class RekapNotClosing extends CI_Controller
         $data['citys'] = $this->db->order_by('nama_city', 'ASC')->get_where('tb_city', ['group_city' => 1])->result_array();
         $data['produks'] = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), null);
 
-        // $this->load->view('RekapNotClosing/Print', $data);
+        $this->load->view('RekapNotClosing/Print', $data);
 
-        $mpdf = new \Mpdf\Mpdf([
-            'mode' => 'utf-8',
-            'format' => 'A2-L',
-            'margin_left' => 0,
-            'margin_right' => 0,
-            'margin_top' => 5,
-            'margin_bottom' => 5,
-            'margin_header' => 0,
-            'margin_footer' => 0,
-            'default_font_size' => 10
-        ]);
-        $mpdf->SetMargins(0, 0, 0);
-        $html = $this->load->view('RekapNotClosing/Print', $data, true);
-        $mpdf->AddPage('L');
-        $mpdf->WriteHTML($html);
-        $mpdf->Output();
+        // $mpdf = new \Mpdf\Mpdf([
+        //     'mode' => 'utf-8',
+        //     'format' => 'A2-L',
+        //     'margin_left' => 0,
+        //     'margin_right' => 0,
+        //     'margin_top' => 5,
+        //     'margin_bottom' => 5,
+        //     'margin_header' => 0,
+        //     'margin_footer' => 0,
+        //     'default_font_size' => 10
+        // ]);
+        // $mpdf->SetMargins(0, 0, 0);
+        // $html = $this->load->view('RekapNotClosing/Print', $data, true);
+        // $mpdf->AddPage('L');
+        // $mpdf->WriteHTML($html);
+        // $mpdf->Output();
 
         // Buat direktori penyimpanan sementara
         // $folderPath = FCPATH . 'assets/tmp/jadwal_visit/';
