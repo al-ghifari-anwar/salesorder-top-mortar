@@ -100,6 +100,12 @@
                         //     echo json_encode($produkCity);
                         //     die;
                         // }
+                        $textColor = '';
+                        if ($produkCity) {
+                            if ($produkCity['qty_produk'] > 0) {
+                                $textColor = 'text-green';
+                            }
+                        }
                         ?>
                         <td class="text-center border"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
                     <?php endif; ?>
