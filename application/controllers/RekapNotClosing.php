@@ -31,7 +31,17 @@ class RekapNotClosing extends CI_Controller
 
         // $this->load->view('RekapNotClosing/Print', $data);
 
-        $mpdf = new \Mpdf\Mpdf(['format' => 'A4']);
+        $mpdf = new \Mpdf\Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A2-L',
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => 5,
+            'margin_bottom' => 5,
+            'margin_header' => 0,
+            'margin_footer' => 0,
+            'default_font_size' => 10
+        ]);
         $mpdf->SetMargins(0, 0, 0);
         $html = $this->load->view('RekapNotClosing/Print', $data, true);
         $mpdf->AddPage('L');
