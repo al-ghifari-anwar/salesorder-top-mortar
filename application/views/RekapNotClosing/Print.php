@@ -107,7 +107,7 @@
                             }
                         }
                         ?>
-                        <td class="text-center border"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
+                        <td class="text-center border <?= $textColor ?>"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 <td class="border"><?= $produk['qty_produk'] ?></td>
