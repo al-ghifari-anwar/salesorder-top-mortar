@@ -496,6 +496,7 @@ $distributor = $this->db->get_where('tb_distributor', ['id_distributor' => $sura
                         </td>
                     </tr>
                 </table>
+                <b>NB*: Setiap pembayaran tunai akan mendapat notifikasi dari wa official Top Mortar. Sebelum sales atau penagihan meninggalkan toko</b>
                 <?php if ($suratjalan['id_city'] == '63'): ?>
                     <table class="">
                         <tr>
