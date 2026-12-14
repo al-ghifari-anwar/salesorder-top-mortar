@@ -74,6 +74,10 @@
         .text-green {
             color: green;
         }
+
+        .bg-green {
+            background-color: greenyellow;
+        }
     </style>
     <h3 class="text-center"><?= $this->session->userdata('full_name') ?></h3>
     <h3 class="text-center"><?= date('d F Y') . ' - ' . date('H:i:s') ?></h3>
@@ -107,7 +111,7 @@
                         $textColor = '';
                         if ($produkCity) {
                             if ($produkCity['qty_produk'] > 0) {
-                                $textColor = 'text-green';
+                                $textColor = 'bg-green';
                             }
                         }
                         ?>
