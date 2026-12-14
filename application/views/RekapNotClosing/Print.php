@@ -88,7 +88,12 @@
             <th style="border-bottom: 1px solid black;" class="border">Produk</th>
             <?php foreach ($citys as $city): ?>
                 <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
-                    <th style="border-bottom: 1px solid black;" class="border"><?= $city['nama_city'] ?></th>
+                    <?php
+                    $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDatePerItem(date('Y-m-d'), $city['id_city'], $produk['nama_produk']);
+                    ?>
+                    <?php if ($produkCity && $produkCity['qty_produk'] > 0): ?>
+                        <th style="border-bottom: 1px solid black;" class="border"><?= $city['nama_city'] ?></th>
+                    <?php endif; ?>
                 <?php endif; ?>
             <?php endforeach; ?>
             <th style="border-bottom: 1px solid black;" class="border">Total</th>
@@ -115,7 +120,9 @@
                             }
                         }
                         ?>
-                        <td class="text-center border <?= $textColor ?>"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
+                        <?php if ($produkCity && $produkCity['qty_produk'] > 0): ?>
+                            <td class="text-center border <?= $textColor ?>"><?= $produkCity ? $produkCity['qty_produk'] : 0 ?></td>
+                        <?php endif; ?>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 <td class="border"><?= $produk['qty_produk'] ?></td>
