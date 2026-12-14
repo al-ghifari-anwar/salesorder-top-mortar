@@ -279,6 +279,13 @@ $distributor = $this->db->get_where('tb_distributor', ['id_distributor' => $sura
                         </td>
                     </tr>
                 </table>
+                <table style="width: 100%; margin-right: 20px; margin-top: 1px;">
+                    <tr>
+                        <td>
+                            <b>NB*:</b> Setiap pembayaran tunai akan mendapat notifikasi dari wa official Top Mortar. Sebelum sales atau penagihan meninggalkan toko
+                        </td>
+                    </tr>
+                </table>
                 <?php if ($suratjalan['id_city'] == '63'): ?>
                     <table class="">
                         <tr>
@@ -496,7 +503,7 @@ $distributor = $this->db->get_where('tb_distributor', ['id_distributor' => $sura
                         </td>
                     </tr>
                 </table>
-                <table style="width: 100%; margin-right: 20px; margin-top: 3px;">
+                <table style="width: 100%; margin-right: 20px; margin-top: 1px;">
                     <tr>
                         <td>
                             <b>NB*:</b> Setiap pembayaran tunai akan mendapat notifikasi dari wa official Top Mortar. Sebelum sales atau penagihan meninggalkan toko
