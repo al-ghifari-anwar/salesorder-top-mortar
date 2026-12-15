@@ -30,6 +30,9 @@ class Tabelpenjualan extends CI_Controller
         $daterange = $this->input->get('daterange');
 
         $data['citys'] = $this->MCity->getAll();
+        if ($this->session->userdata('id_distributor') == 1) {
+            $data['city'] = $this->MCity->getByGroup();
+        }
 
         $dateFrom = date('Y-m-01 00:00:00');
         $dateTo = date('Y-m-d 23:59:59');
