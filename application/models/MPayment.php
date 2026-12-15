@@ -31,6 +31,7 @@ class MPayment extends CI_Model
             $this->db->where('source', '8880964519');
         } else if ($this->session->userdata('id_distributor') == 7) {
             $this->db->where('source', '8881051362');
+            $this->db->where('source', '2711907086');
         }
         $query = $this->db->get('tb_payment')->result_array();
 
