@@ -31,7 +31,7 @@ class Tabelpenjualan extends CI_Controller
 
         $data['citys'] = $this->MCity->getAll();
         if ($this->session->userdata('id_distributor') == 1) {
-            $data['city'] = $this->MCity->getByGroup();
+            $data['citys'] = $this->MCity->getByGroup();
         }
 
         $dateFrom = date('Y-m-01 00:00:00');
