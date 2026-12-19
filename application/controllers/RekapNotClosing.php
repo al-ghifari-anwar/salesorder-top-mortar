@@ -29,34 +29,41 @@ class RekapNotClosing extends CI_Controller
         $data['citys'] = $this->db->order_by('nama_city', 'ASC')->get_where('tb_city', ['group_city' => 1])->result_array();
         $data['produks'] = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), null);
 
-        $this->load->view('RekapNotClosing/Print', $data);
+        // $this->load->view('RekapNotClosing/Print', $data);
 
-        $mpdf = new \Mpdf\Mpdf([
-            'format' => 'A4',
-        ]);
-        $mpdf->SetMargins(0, 0, 0);
-        $html = $this->load->view('RekapNotClosing/Print', $data, true);
-        $mpdf->AddPage('L');
-        $mpdf->WriteHTML($html);
-        $mpdf->Output();
-
-        // Buat direktori penyimpanan sementara
-        // $folderPath = FCPATH . 'assets/tmp/jadwal_visit/';
-        // $fileName = "Pendingan_kiriman" . date('d F Y') . '_' . time() . '.pdf';
-        // $filePath = $folderPath . $fileName;
-        // $fileUrl = "https://order.topmortarindonesia.com/assets/tmp/jadwal_visit/" . $fileName;
-
-        // $mpdf = new \Mpdf\Mpdf(['format' => 'A4']);
-        // $mpdf->SetMargins(0, 0, 5);
+        // $mpdf = new \Mpdf\Mpdf([
+        //     'format' => 'A4',
+        // ]);
+        // $mpdf->SetMargins(0, 0, 0);
         // $html = $this->load->view('RekapNotClosing/Print', $data, true);
         // $mpdf->AddPage('L');
         // $mpdf->WriteHTML($html);
-        // $mpdf->Output($filePath, \Mpdf\Output\Destination::FILE);
+        // $mpdf->Output();
 
-        // $message = "";
+        // Buat direktori penyimpanan sementara
+        $folderPath = FCPATH . 'assets/tmp/jadwal_visit/';
+        $fileName = "Pendingan_kiriman" . date('d F Y') . '_' . time() . '.pdf';
+        $filePath = $folderPath . $fileName;
+        $fileUrl = "https://order.topmortarindonesia.com/assets/tmp/jadwal_visit/" . $fileName;
 
-        // $send = $this->HTelegram->sendDocumentGroup($chatId, $message, $fileUrl);
+        $mpdf = new \Mpdf\Mpdf(['format' => 'A4']);
+        $mpdf->SetMargins(0, 0, 5);
+        $html = $this->load->view('RekapNotClosing/Print', $data, true);
+        $mpdf->AddPage('L');
+        $mpdf->WriteHTML($html);
+        $mpdf->Output($filePath, \Mpdf\Output\Destination::FILE);
 
-        // array_push($resposneTele, $send);
+        $message = "Rekap Pendingan Closing Tgl: " . date('d M Y');
+
+        $send = $this->HTelegram->sendDocumentGroup($chatId, $message, $fileUrl);
+
+        $result = [
+            'code' => 200,
+            'status' => 'ok',
+            'msg' => 'Success',
+            'data' => $send,
+        ];
+
+        return $this->output->set_output(json_encode($result));
     }
 }
