@@ -94,16 +94,18 @@
             <?php
             $produks = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), $city['id_city']);
             ?>
-            <tr class="border">
-                <td class="text-center border" colspan="3"><?= $city['nama_city'] ?></td>
-            </tr>
-            <?php foreach ($produks as $produk): ?>
-                <tr>
-                    <td class="text-center border"><?= $no++; ?></td>
-                    <td class="border"><?= $produk['nama_produk']; ?></td>
-                    <td class="border"><?= $produk['qty_produk']; ?></td>
+            <?php if ($produks): ?>
+                <tr class="border">
+                    <td class="text-center border" colspan="3"><?= $city['nama_city'] ?></td>
                 </tr>
-            <?php endforeach; ?>
+                <?php foreach ($produks as $produk): ?>
+                    <tr>
+                        <td class="text-center border"><?= $no++; ?></td>
+                        <td class="border"><?= $produk['nama_produk']; ?></td>
+                        <td class="border"><?= $produk['qty_produk']; ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
         <?php endforeach; ?>
         <!-- 
         <?php
