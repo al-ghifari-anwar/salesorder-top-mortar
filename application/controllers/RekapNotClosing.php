@@ -31,14 +31,14 @@ class RekapNotClosing extends CI_Controller
 
         $this->load->view('RekapNotClosing/Print', $data);
 
-        // $mpdf = new \Mpdf\Mpdf([
-        //     'format' => 'A4',
-        // ]);
-        // $mpdf->SetMargins(0, 0, 0);
-        // $html = $this->load->view('RekapNotClosing/Print', $data, true);
-        // $mpdf->AddPage('L');
-        // $mpdf->WriteHTML($html);
-        // $mpdf->Output();
+        $mpdf = new \Mpdf\Mpdf([
+            'format' => 'A4',
+        ]);
+        $mpdf->SetMargins(0, 0, 0);
+        $html = $this->load->view('RekapNotClosing/Print', $data, true);
+        $mpdf->AddPage('L');
+        $mpdf->WriteHTML($html);
+        $mpdf->Output();
 
         // Buat direktori penyimpanan sementara
         // $folderPath = FCPATH . 'assets/tmp/jadwal_visit/';
