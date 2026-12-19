@@ -86,18 +86,26 @@
         <tr class="border">
             <th style="border-bottom: 1px solid black;" class="border">No.</th>
             <th style="border-bottom: 1px solid black;" class="border">Produk</th>
-            <?php foreach ($citys as $city): ?>
-                <?php if (!str_contains($city['nama_city'], 'MMI') && !str_contains($city['nama_city'], 'DISSINDO') && !str_contains($city['nama_city'], 'X') && !str_contains($city['nama_city'], 'TRIAL')): ?>
-                    <?php
-                    $produkCity = $this->MDetailSuratJalan->getNotClosingItemsByDatePerItem(date('Y-m-d'), $city['id_city'], $produk['nama_produk']);
-                    ?>
-                    <?php if ($produkCity && $produkCity['qty_produk'] > 0): ?>
-                        <th style="border-bottom: 1px solid black;" class="border"><?= $city['nama_city'] ?></th>
-                    <?php endif; ?>
-                <?php endif; ?>
-            <?php endforeach; ?>
-            <th style="border-bottom: 1px solid black;" class="border">Total</th>
+            <th style="border-bottom: 1px solid black;" class="border">Qty</th>
         </tr>
+        <?php
+        $no = 1;
+        foreach ($citys as $city): ?>
+            <?php
+            $produks = $this->MDetailSuratJalan->getNotClosingItemsByDateGlobal(date('Y-m-d'), $city['id_city']);
+            ?>
+            <tr class="border">
+                <td class="text-center border" colspan="3"><?= $city['nama_city'] ?></td>
+            </tr>
+            <?php foreach ($produks as $produk): ?>
+                <tr>
+                    <td class="text-center border"><?= $no++; ?></td>
+                    <td class="border"><?= $produk['nama_produk']; ?></td>
+                    <td class="border"><?= $produk['qty_produk']; ?></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+        <!-- 
         <?php
         $no = 1;
         foreach ($produks as $produk): ?>
@@ -123,7 +131,7 @@
                 <?php endforeach; ?>
                 <td class="border"><?= $produk['qty_produk'] ?></td>
             </tr>
-        <?php endforeach; ?>
+        <?php endforeach; ?> -->
     </table>
 </body>
 
